@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openai.local/scroll-world-pro/visual-registry.schema.json",
+  "title": "Scroll World Pro Visual Registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "skill",
+    "skill_version",
+    "project_root",
+    "updated_at",
+    "items",
+    "reviews",
+    "latest_plan"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "1.0"},
+    "skill": {"const": "scroll-world-pro"},
+    "skill_version": {"type": "string", "pattern": "^2\\."},
+    "project_root": {"type": "string", "minLength": 1},
+    "updated_at": {"type": "string", "minLength": 1},
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "visual_hash",
+          "canonical_path",
+          "source_paths",
+          "source_sha256s",
+          "width",
+          "height",
+          "thumbnail_path"
+        ],
+        "properties": {
+          "visual_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "canonical_path": {"type": "string", "minLength": 1},
+          "source_paths": {
+            "type": "array",
+            "items": {"type": "string"},
+            "uniqueItems": true
+          },
+          "source_sha256s": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "uniqueItems": true
+          },
+          "bytes": {"type": "integer", "minimum": 0},
+          "width": {"type": "integer", "minimum": 1},
+          "height": {"type": "integer", "minimum": 1},
+          "mode": {"type": "string"},
+          "thumbnail_path": {"type": "string", "minLength": 1},
+          "first_seen_at": {"type": "string"},
+          "last_seen_at": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question_id",
+          "visual_hash",
+          "detail",
+          "status",
+          "summary",
+          "updated_at"
+        ],
+        "properties": {
+          "question_id": {"type": "string", "minLength": 1},
+          "visual_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "detail": {"enum": ["low", "high"]},
+          "status": {"enum": ["complete", "needs_followup", "blocked"]},
+          "summary": {"type": "string", "minLength": 1},
+          "findings": {"type": "array", "items": {"type": "string"}},
+          "unresolved": {"type": "array", "items": {"type": "string"}},
+          "evidence_paths": {"type": "array", "items": {"type": "string"}},
+          "updated_at": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "latest_plan": {
+      "type": "object",
+      "required": [
+        "question_id",
+        "question",
+        "detail",
+        "visual_hashes",
+        "contact_sheet_path"
+      ],
+      "properties": {
+        "question_id": {"type": "string"},
+        "question": {"type": "string"},
+        "detail": {"enum": ["low", "high"]},
+        "visual_hashes": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "contact_sheet_path": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

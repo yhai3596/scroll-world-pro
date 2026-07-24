@@ -1,4 +1,4 @@
 interface:
-  display_name: "Scroll World Pro v2"
-  short_description: "Design-governed scroll worlds with faithful products"
-  default_prompt: "Use $scroll-world-pro to plan and build a design-governed cinematic scroll world that preserves real product shape, logos, packaging text, and one frame-locked scroll timeline."
+  display_name: "Scroll World Pro v2.1.1"
+  short_description: "Recoverable scroll worlds with faithful products"
+  default_prompt: "Use $scroll-world-pro to build or recover a design-governed cinematic scroll world with durable checkpoints, hash-deduplicated visual QA, faithful product assets, and one frame-locked scroll timeline."

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openai.local/scroll-world-pro/run-state.schema.json",
+  "title": "Scroll World Pro Run State",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "skill",
+    "skill_version",
+    "project_root",
+    "updated_at",
+    "project_status",
+    "current_phase",
+    "completed_phases",
+    "validation",
+    "resume",
+    "context_guard",
+    "last_checkpoint"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "1.0"},
+    "skill": {"const": "scroll-world-pro"},
+    "skill_version": {"type": "string", "pattern": "^2\\."},
+    "project_root": {"type": "string", "minLength": 1},
+    "updated_at": {"type": "string", "minLength": 1},
+    "project_status": {
+      "enum": [
+        "active",
+        "checkpointed",
+        "blocked",
+        "recovery_required",
+        "complete"
+      ]
+    },
+    "current_phase": {
+      "type": "object",
+      "required": ["id", "name", "status"],
+      "properties": {
+        "id": {
+          "enum": ["R0", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+        },
+        "name": {"type": "string", "minLength": 1},
+        "status": {
+          "enum": ["pending", "active", "partial", "checkpointed", "blocked", "complete"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "completed_phases": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "validated_artifacts": {"type": "array"},
+    "partial_artifacts": {"type": "array"},
+    "invalid_artifacts": {"type": "array"},
+    "decisions": {"type": "array"},
+    "approvals": {"type": "object"},
+    "external_jobs": {"type": "array"},
+    "validation": {
+      "type": "object",
+      "required": [
+        "design_contract",
+        "assets",
+        "static_fidelity",
+        "video_fidelity",
+        "seams",
+        "mobile",
+        "reduced_motion"
+      ]
+    },
+    "remaining_work": {"type": "array"},
+    "blocked_items": {"type": "array"},
+    "next_phase_success_criteria": {"type": "array"},
+    "resume": {
+      "type": "object",
+      "required": ["next_action", "prompt_path"],
+      "properties": {
+        "next_action": {"type": "string"},
+        "prompt_path": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "visual_memory": {
+      "type": "object",
+      "required": [
+        "registry_path",
+        "thumbnail_dir",
+        "retain_in_active_context"
+      ],
+      "properties": {
+        "registry_path": {"type": "string", "minLength": 1},
+        "thumbnail_dir": {"type": "string", "minLength": 1},
+        "retain_in_active_context": {"const": "structured_conclusions_only"}
+      },
+      "additionalProperties": false
+    },
+    "context_guard": {
+      "type": "object",
+      "required": [
+        "effective_window_tokens",
+        "last_observed_tokens",
+        "last_observed_percent",
+        "guard_state",
+        "soft_limit_percent",
+        "checkpoint_percent",
+        "hard_stop_percent",
+        "tool_result_cycles_in_phase",
+        "continuous_minutes_in_phase",
+        "paid_batches_in_phase",
+        "visual_inputs_in_phase",
+        "high_detail_inputs_in_phase",
+        "max_tool_result_cycles_per_phase",
+        "max_continuous_minutes_per_phase",
+        "max_paid_batches_per_phase",
+        "max_visual_inputs_per_batch",
+        "max_visual_inputs_per_phase",
+        "max_high_detail_inputs_per_phase",
+        "old_session_imported"
+      ],
+      "properties": {
+        "effective_window_tokens": {"type": ["integer", "null"], "minimum": 1},
+        "last_observed_tokens": {"type": ["integer", "null"], "minimum": 0},
+        "last_observed_percent": {"type": ["number", "null"], "minimum": 0},
+        "guard_state": {
+          "enum": ["normal", "caution", "checkpoint_required", "hard_stop"]
+        },
+        "soft_limit_percent": {"type": "number", "minimum": 1, "maximum": 99},
+        "checkpoint_percent": {"type": "number", "minimum": 1, "maximum": 99},
+        "hard_stop_percent": {"type": "number", "minimum": 1, "maximum": 100},
+        "tool_result_cycles_in_phase": {"type": "integer", "minimum": 0},
+        "continuous_minutes_in_phase": {"type": "integer", "minimum": 0},
+        "paid_batches_in_phase": {"type": "integer", "minimum": 0},
+        "visual_inputs_in_phase": {"type": "integer", "minimum": 0},
+        "high_detail_inputs_in_phase": {"type": "integer", "minimum": 0},
+        "max_tool_result_cycles_per_phase": {"type": "integer", "minimum": 1},
+        "max_continuous_minutes_per_phase": {"type": "integer", "minimum": 1},
+        "max_paid_batches_per_phase": {"type": "integer", "minimum": 1},
+        "max_visual_inputs_per_batch": {"type": "integer", "minimum": 1},
+        "max_visual_inputs_per_phase": {"type": "integer", "minimum": 1},
+        "max_high_detail_inputs_per_phase": {"type": "integer", "minimum": 1},
+        "old_session_imported": {"const": false}
+      }
+    },
+    "last_checkpoint": {
+      "type": "object",
+      "required": ["reason", "summary"],
+      "properties": {
+        "reason": {"type": "string", "minLength": 1},
+        "summary": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
