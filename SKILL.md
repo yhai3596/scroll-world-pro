@@ -1,17 +1,19 @@
 ---
 name: scroll-world-pro
-description: Build design-governed immersive scroll-scrubbed landing pages with a continuous, frame-locked camera chain while preserving real product shape, logos, label artwork, and packaging text through managed source assets and deterministic compositing. Use for product-led scroll worlds, cinematic brand journeys, diorama or photoreal landing pages, existing-brand redesigns, and projects requiring authentic photography, SKU/version control, anti-slop art direction, brand-accurate hero stills, or pixel-faithful product presentation instead of AI-redrawn packaging.
+description: Build or recover design-governed immersive scroll-scrubbed landing pages with a continuous, frame-locked camera chain while preserving real product shape, logos, label artwork, and packaging text through managed source assets and deterministic compositing. Use for product-led scroll worlds, cinematic brand journeys, diorama or photoreal landing pages, existing-brand redesigns, interrupted production runs, context-safe visual QA, and projects requiring authentic photography, SKU/version control, anti-slop art direction, brand-accurate hero stills, or pixel-faithful product presentation instead of AI-redrawn packaging.
 ---
 
-# Scroll World Pro v2.0.0
+# Scroll World Pro v2.1.1
 
 Build on the core scroll-world method while adding design-governance and product-fidelity
-gates:
+gates plus a durable, recoverable production state:
 
-`brief/audit → design contract → narrative/scene plan → fidelity/asset contracts → environment plates → controlled product masters → base camera chain → deterministic product composite → design/fidelity QA → scrub page`.
+`bootstrap/checkpoint → brief/audit → design contract → narrative/scene plan → fidelity/asset contracts → environment plates → controlled product masters → base camera chain → deterministic product composite → design/fidelity QA → scrub page → final checkpoint`.
 
 Never modify the sibling `scroll-world` skill. This skill is standalone and carries local
 copies of the core prompts, pipeline, scrub engine, page template, and knockout utility.
+The unchanged design-contract format remains at `2.0.0` for backward compatibility; the
+skill and operational protocol version are `2.1.1`.
 
 ## Authority order
 
@@ -51,6 +53,27 @@ An aesthetic device must never weaken levels 1 through 6.
     approved.
 12. Use brand evidence and scored design options, not simulated randomization, to vary
     layouts and art direction.
+13. Treat project files, `RUN_STATE.json`, and validators as durable memory. Chat history is
+    disposable and must never be the only record of progress, approvals, jobs, or next work.
+14. Work inside one production phase at a time. Checkpoint before and after paid batches,
+    at every phase boundary, and before crossing 75% of the effective context window.
+15. At 85% context use, stop all new analysis and generation; write state and a recovery
+    handoff only. Never wait for automatic compaction to rescue the run.
+16. Never read `.codex/sessions`, old JSONL chats, base64, or data URLs for recovery.
+17. Review at most six images per batch. Use bounded contact sheets and deterministic
+    metrics before model vision; reserve high detail for selected fidelity/seam evidence.
+18. A remote success without a verified local artifact is not complete. Record uncertain
+    external jobs and reconcile them before retrying or spending again.
+19. Register every image by normalized-pixel SHA-256 before model vision. Re-encoded copies
+    with the same pixels share one visual identity; never reopen a completed
+    `question_id + visual_hash` review.
+20. Prefer tools that return file ids, paths, or short-lived URLs. Keep inline base64
+    disabled whenever the tool exposes that option. When no reference-based visual tool is
+    available, inspect one bounded contact sheet and immediately persist its structured
+    conclusion.
+21. Do not claim that this skill can change Codex session persistence, remove visual tokens
+    already in active context, filter the platform's compact payload, roll back a failed
+    compact operation, or alter the product UI. Prevent and recover around those limits.
 
 ## Bootstrap
 
@@ -77,6 +100,46 @@ Before any F2/F3 work, read:
 - `references/fidelity-pipeline.md`
 - `references/fidelity-qa.md`
 
+Before multi-stage production, image/video QA, external generation, or recovery, read:
+
+- `references/operational-resilience.md`
+
+## Step 0 — Initialize durable state and budgets
+
+For a new project, initialize the package before Step 1:
+
+```bash
+python3 scripts/init_pro_project.py --output ./scroll-world-assets
+python3 scripts/manage_run_state.py validate \
+  --state ./scroll-world-assets/RUN_STATE.json
+```
+
+For an existing project without state, initialize state without replacing other files:
+
+```bash
+python3 scripts/manage_run_state.py init \
+  --project-root "$PWD" \
+  --state ./scroll-world-assets/RUN_STATE.json
+```
+
+For an existing v2.1.0 state, add the v2.1.1 visual registry without replacing project
+artifacts:
+
+```bash
+python3 scripts/manage_run_state.py upgrade \
+  --state ./scroll-world-assets/RUN_STATE.json
+```
+
+Keep `scroll-world-assets/RUN_STATE.json`,
+`scroll-world-assets/visual-registry.json`, and
+`scroll-world-assets/RECOVERY_PROMPT.md` through delivery. Apply the context, visual,
+tool-output, external-job, checkpoint, and R0 recovery protocol in
+`references/operational-resilience.md`.
+
+Map phases `1`–`10` to the numbered steps below. Use `R0` only to rebuild state after an
+interruption. Update the state after every approval, paid job submission, verified local
+artifact, failure, and phase boundary. Do not start a new phase with invalid state.
+
 ## Step 1 — Interview and scene plan
 
 Follow the core scroll-world interview for subject, brand kit, art direction, ordered
@@ -101,6 +164,7 @@ Add these Pro questions:
 
 Plan the journey before asking for uploads. For every section, declare a fidelity level
 and produce a shot-specific asset request. Do not collect an unstructured photo dump.
+Checkpoint the approved scene plan and credit estimate before Step 2.
 
 ## Step 2 — Pass the design-governance gate
 
@@ -132,6 +196,7 @@ python3 scripts/validate_design_contract.py \
 
 Stop if validation fails. Present the design read, selected direction, scene map, fidelity
 plan, and risks for approval before spending credits.
+Checkpoint the approval and validator paths; never rely on the chat reply alone.
 
 ## Step 3 — Assign fidelity
 
@@ -177,6 +242,7 @@ python3 scripts/validate_assets.py \
 
 Do not enter F2/F3 production until validation passes. If it fails, request the exact
 missing assets, reduce the camera motion, or explicitly downgrade fidelity with approval.
+Record the validation result and authoritative source paths in `RUN_STATE.json`.
 
 ## Step 5 — Generate environment plates
 
@@ -195,6 +261,32 @@ text, no invented badges.
 Review the environment, placeholder geometry, lighting direction, free product area, and
 camera feasibility before spending on video. Also confirm that the approved desktop and
 portrait copy-safe zones remain visually calm and unobstructed.
+
+Register the images before vision. The registry deduplicates exact files and re-encoded
+copies by normalized pixels and creates 512px thumbnail references:
+
+```bash
+python3 scripts/manage_visual_registry.py index \
+  --registry ./scroll-world-assets/visual-registry.json \
+  --thumbnail-dir ./scroll-world-assets/work/visual-cache/thumbnails \
+  --images ./scroll-world-assets/work/candidates/*.png
+```
+
+Create one review plan with a stable `question-id`. The plan excludes hashes that already
+have a completed conclusion for that question and emits a <=1024px contact sheet:
+
+```bash
+python3 scripts/manage_visual_registry.py plan \
+  --registry ./scroll-world-assets/visual-registry.json \
+  --question-id environment-feasibility-01 \
+  --question "Is the placeholder geometry and copy-safe area usable?" \
+  --detail low \
+  --contact-sheet ./scroll-world-assets/reports/environment-feasibility-01.jpg
+```
+
+Inspect no more than the six hashes in that plan. Always specify `low` for overview or
+`high` for a selected fidelity question; never omit detail or use `auto`/`original`.
+Checkpoint before and after each external batch.
 
 ## Step 6 — Build controlled product masters
 
@@ -229,6 +321,10 @@ Choose the core architecture:
 Generate environment/placeholder motion using the local core pipeline. Keep one
 frame-locking model for the chain. Extract actual rendered boundary frames exactly as the
 core method requires.
+
+Record provider job ids at submission. Mark a leg complete only after the downloaded file
+passes ffprobe and its boundary frames exist. If a call times out, keep the job `unknown`
+until provider reconciliation; do not submit a duplicate paid job blindly.
 
 For F2-only sections, the accurate product may exist in the poster but not throughout the
 moving clip; disclose that boundary. For F3, continue to Step 8.
@@ -281,6 +377,13 @@ Then run the visual checks in `references/fidelity-qa.md`:
 - original core seam QA;
 - native portrait QA when mobile is selected.
 
+Use deterministic metrics and one labelled contact sheet per QA question before opening
+individual images. After the visual decision, record a concise conclusion against every
+planned hash with `manage_visual_registry.py conclude`; this increments context counters
+only for new reviews. Keep the conclusion, hashes, and evidence paths in active context,
+not the image payload. Count visual inputs in `RUN_STATE.json`; checkpoint at 18 visual
+inputs or six high-detail inputs in one phase even when token telemetry is unavailable.
+
 F3 requires all mandatory checks to pass. If OCR is unavailable, mark text validation
 `manual_required`; never silently treat it as passed.
 
@@ -310,11 +413,17 @@ Posters must come from the final composited first frame, not an earlier environm
 For a native 9:16 build, create and validate a separate portrait product track; do not
 reuse landscape transforms.
 
+After assembly, set `project_status=complete` only when all mandatory validation fields pass
+and final local files exist. Keep the state and recovery prompt in the delivered project.
+
 ## Required handoff
 
 Report:
 
-- skill version (`2.0.0`);
+- skill version (`2.1.1`);
+- `RUN_STATE.json`, recovery prompt, last checkpoint, guard state, and next action;
+- visual-registry path, latest `question_id`, reviewed hashes, detail levels, structured
+  conclusions, and any unresolved visual questions;
 - project mode, design read, selected direction, and governance controls;
 - design-lock and design-contract validation results;
 - scene order and architecture;
@@ -344,3 +453,17 @@ Report:
 - Unsourced claims, metrics, or certifications: remove them or request approved evidence.
 - Brand truth conflicts with an anti-default rule: preserve the brand and document the
   justified override.
+- Context reaches 75% or a visual/tool fallback limit: finish the current atomic write,
+  checkpoint, render the recovery prompt, and end the turn.
+- Context reaches 85%: stop all new tools except state/handoff writes and mark
+  `recovery_required`.
+- Remote compact/stream/transport failure: retry the old chat at most once, then start a
+  fresh task with `RECOVERY_PROMPT.md`; never import the old session.
+- A completed `question_id + visual_hash` appears again: reuse its structured conclusion;
+  do not send the image to vision again.
+- A visual tool can return a URL/path or inline base64: choose the reference form and keep
+  inline base64 disabled. If the surface forces inline image content, use only the bounded
+  contact sheet, checkpoint its conclusion, and start a fresh task before more visual work.
+- Missing/corrupt state: run R0, rebuild it from verified project files, and do not
+  regenerate until the recovery audit identifies the last valid atomic artifact.
+- Unknown paid job: query provider state and verify local output before any retry.

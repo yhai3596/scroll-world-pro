@@ -1,0 +1,71 @@
+{
+  "$schema": "schema/run-state.schema.json",
+  "schema_version": "1.0",
+  "skill": "scroll-world-pro",
+  "skill_version": "2.1.1",
+  "project_root": "",
+  "updated_at": "",
+  "project_status": "active",
+  "current_phase": {
+    "id": "0",
+    "name": "bootstrap-and-recovery",
+    "status": "pending"
+  },
+  "completed_phases": [],
+  "validated_artifacts": [],
+  "partial_artifacts": [],
+  "invalid_artifacts": [],
+  "decisions": [],
+  "approvals": {
+    "design_approved": false,
+    "credit_spend_approved": false,
+    "mobile_strategy_approved": false
+  },
+  "external_jobs": [],
+  "validation": {
+    "design_contract": "pending",
+    "assets": "pending",
+    "static_fidelity": "pending",
+    "video_fidelity": "pending",
+    "seams": "pending",
+    "mobile": "pending",
+    "reduced_motion": "pending"
+  },
+  "remaining_work": [],
+  "blocked_items": [],
+  "next_phase_success_criteria": [],
+  "resume": {
+    "next_action": "",
+    "prompt_path": "RECOVERY_PROMPT.md"
+  },
+  "visual_memory": {
+    "registry_path": "visual-registry.json",
+    "thumbnail_dir": "work/visual-cache/thumbnails",
+    "retain_in_active_context": "structured_conclusions_only"
+  },
+  "context_guard": {
+    "effective_window_tokens": null,
+    "last_observed_tokens": null,
+    "last_observed_percent": null,
+    "guard_state": "normal",
+    "soft_limit_percent": 60,
+    "checkpoint_percent": 75,
+    "hard_stop_percent": 85,
+    "tool_result_cycles_in_phase": 0,
+    "continuous_minutes_in_phase": 0,
+    "paid_batches_in_phase": 0,
+    "visual_inputs_in_phase": 0,
+    "high_detail_inputs_in_phase": 0,
+    "max_tool_result_cycles_per_phase": 12,
+    "max_continuous_minutes_per_phase": 45,
+    "max_paid_batches_per_phase": 1,
+    "max_visual_inputs_per_batch": 6,
+    "max_visual_inputs_per_phase": 18,
+    "max_high_detail_inputs_per_phase": 6,
+    "old_session_imported": false
+  },
+  "last_checkpoint": {
+    "reason": "initialized",
+    "summary": ""
+  }
+}
