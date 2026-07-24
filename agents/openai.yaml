@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scroll World Pro v2"
+  short_description: "Design-governed scroll worlds with faithful products"
+  default_prompt: "Use $scroll-world-pro to plan and build a design-governed cinematic scroll world that preserves real product shape, logos, packaging text, and one frame-locked scroll timeline."

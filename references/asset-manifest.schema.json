@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scroll World Pro product manifest",
+  "type": "object",
+  "required": ["project", "products"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["name", "rights_confirmed"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "rights_confirmed": {"type": "boolean"}
+      }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["product_id", "display_name", "version", "fidelity", "canonical"],
+        "properties": {
+          "product_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "display_name": {"type": "string", "minLength": 1},
+          "version": {"type": "string", "minLength": 1},
+          "fidelity": {"enum": ["F0", "F1", "F2", "F3"]},
+          "canonical": {
+            "type": "object",
+            "properties": {
+              "front": {"type": "string"},
+              "left_45": {"type": "string"},
+              "right_45": {"type": "string"},
+              "left": {"type": "string"},
+              "right": {"type": "string"},
+              "back": {"type": "string"},
+              "top": {"type": "string"},
+              "model_3d": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

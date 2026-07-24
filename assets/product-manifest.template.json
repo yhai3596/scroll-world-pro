@@ -1,0 +1,40 @@
+{
+  "$schema": "../references/asset-manifest.schema.json",
+  "project": {
+    "name": "Replace me",
+    "rights_confirmed": false
+  },
+  "products": [
+    {
+      "product_id": "replace-me",
+      "display_name": "Replace me",
+      "version": "authoritative-version",
+      "fidelity": "F3",
+      "canonical": {
+        "front": "sources/product-front.png"
+      },
+      "brand_assets": {
+        "logo": "sources/logo.svg",
+        "label_artwork": "sources/label-artwork.png",
+        "approved_text": "sources/approved-copy.txt"
+      },
+      "dimensions_mm": {
+        "width": 0,
+        "height": 0,
+        "depth": 0
+      },
+      "must_preserve": [
+        "silhouette",
+        "logo",
+        "packaging text"
+      ],
+      "allowed_transforms": [
+        "translate",
+        "uniform-scale",
+        "mild-perspective"
+      ],
+      "notes": ""
+    }
+  ]
+}
+

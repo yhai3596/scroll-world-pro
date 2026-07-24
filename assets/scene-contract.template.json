@@ -1,0 +1,52 @@
+{
+  "scene_id": "hero-product",
+  "fidelity": "F3",
+  "product_id": "replace-me",
+  "camera": {
+    "movement": "front-biased-push-in",
+    "max_yaw_degrees": 8,
+    "max_pitch_degrees": 4
+  },
+  "design": {
+    "job": "proof",
+    "message_priority": 1,
+    "composition_family": "asymmetric-product",
+    "dominant_events": [
+      "product-reveal"
+    ],
+    "camera_character": "precise-controlled",
+    "ui_safe_zone_desktop": {
+      "x": [0.04, 0.38],
+      "y": [0.18, 0.78]
+    },
+    "ui_safe_zone_mobile": {
+      "x": [0.06, 0.94],
+      "y": [0.06, 0.28]
+    },
+    "overlay_contrast_strategy": "localized-scrim",
+    "copy_timing": {
+      "enter": 0.12,
+      "fully_visible": 0.24,
+      "exit": 0.82
+    }
+  },
+  "placement": {
+    "x": 0.5,
+    "y": 0.58,
+    "width": 0.32,
+    "anchor": "center",
+    "minimum_visible_fraction": 0.7,
+    "occlusion_allowed": false
+  },
+  "brand_rules": {
+    "logo_must_be_readable": true,
+    "packaging_text_must_be_readable": true,
+    "ai_generated_text_forbidden": true,
+    "product_color_adjustment": "forbidden"
+  },
+  "handoff": {
+    "product_visible_at_start": true,
+    "product_visible_at_end": true,
+    "preserve_state_across_seam": true
+  }
+}

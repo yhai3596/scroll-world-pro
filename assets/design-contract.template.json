@@ -1,0 +1,99 @@
+{
+  "version": "2.0.0",
+  "mode": "greenfield",
+  "design_read": {
+    "page_kind": "product-led cinematic landing page",
+    "audience": "replace-me",
+    "brand_language": "replace-me",
+    "conversion_goal": "replace-me",
+    "design_statement": "Reading this as: replace-me"
+  },
+  "governance": {
+    "design_variance": 7,
+    "camera_motion": 7,
+    "ui_motion": 3,
+    "visual_density": 3,
+    "motion_owner": "scrub-engine",
+    "narrative_model": "custom",
+    "reduced_motion": "static-posters-with-direct-section-navigation"
+  },
+  "locks": {
+    "theme": "dark",
+    "background": "#111315",
+    "accent": "#2F9F67",
+    "neutral_family": "cool-gray",
+    "shape_language": "soft-technical",
+    "radius_scale": {
+      "button": 999,
+      "panel": 16,
+      "media": 24
+    },
+    "type_display": "brand-approved-display",
+    "type_body": "brand-approved-body",
+    "image_treatment": "photoreal-cool-neutral",
+    "lighting": "soft-directional",
+    "material_language": "brand-specific",
+    "copy_register": "clear-premium-technical",
+    "product_color_policy": "canonical-source-only"
+  },
+  "hero": {
+    "architecture": "media-led-asymmetric",
+    "headline_max_lines_desktop": 2,
+    "headline_max_lines_mobile": 4,
+    "subtext_max_words": 24,
+    "primary_cta": "replace-me",
+    "secondary_cta": null,
+    "product_safe_zone": {
+      "desktop": "center-right",
+      "portrait": "center"
+    },
+    "poster_source": "final-composited-first-frame"
+  },
+  "narrative": {
+    "promise": "replace-me",
+    "tension": "replace-me",
+    "proof": "replace-me",
+    "resolution": "replace-me",
+    "action": "replace-me"
+  },
+  "scene_beats": [
+    {
+      "scene_id": "replace-me",
+      "job": "promise",
+      "message": "replace-me",
+      "composition_family": "cinematic-wide",
+      "camera_character": "slow-precise",
+      "ui_safe_zone_desktop": {
+        "x": [0.04, 0.38],
+        "y": [0.18, 0.78]
+      },
+      "ui_safe_zone_mobile": {
+        "x": [0.06, 0.94],
+        "y": [0.06, 0.28]
+      },
+      "dominant_events": [
+        "environment-reveal"
+      ],
+      "product_fidelity": "F1",
+      "product_id": null,
+      "continuity_exception": null,
+      "generated_product_text": false,
+      "copy": {
+        "eyebrow": null,
+        "headline": "replace-me",
+        "body": "replace-me",
+        "cta": null
+      }
+    }
+  ],
+  "anti_slop": {
+    "forbid_section_numbers": true,
+    "forbid_scroll_cues": true,
+    "forbid_decorative_status_dots": true,
+    "forbid_fake_statistics": true,
+    "forbid_generated_brand_text": true,
+    "forbid_repeated_composition_family": true,
+    "forbid_three_equal_feature_cards": true,
+    "forbid_random_stock_assets": true
+  }
+}
